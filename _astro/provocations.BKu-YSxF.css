@@ -1,12 +1,4 @@
-/* walter-turncoat-latin-400-normal */
-@font-face {
-  font-family: 'Walter Turncoat';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url(/thinking-with-staging/_astro/walter-turncoat-latin-400-normal.BogWSBrU.woff2) format('woff2'), url(/thinking-with-staging/_astro/walter-turncoat-latin-400-normal.Dz0fzW3D.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}/* john m (bf5aab2c, 2026-10-30): the wall reads on warm ivory, not web
+/* john m (bf5aab2c, 2026-10-30): the wall reads on warm ivory, not web
      white - scoped to this page so the rest of the site keeps nstreet's
      white ground. --accent-ink was already this tone (#faf6ee). */
   :root:not([data-theme='dark']) { --paper: #faf6ee; }/* ponytail: these rules target elements rendered by the child component

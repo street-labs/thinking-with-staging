@@ -15,10 +15,10 @@
   /* john m (bf5aab2c, 2026-11): no more spray face - the wall is back on the
      printed Fraunces in all its entries; the current four keep the header's
      blood red and their bold weight, the Archive stays plain ink. */
-  .provocation:has(+ .respond) { font-weight: 700; color: #b00b14; }
+  .provocation:has(+ .comment) { font-weight: 700; color: #b00b14; }
   /* night: #b00b14 disappears on the dark ground, so it lifts to a brighter
      blood red - same colour, more light */
-  :root[data-theme='dark'] .provocation:has(+ .respond) { color: #ff5a4d; }
+  :root[data-theme='dark'] .provocation:has(+ .comment) { color: #ff5a4d; }
   .num {
     display: block;
     /* john m (bf5aab2c, 2026-10-21): the number sits at the prov text's
@@ -41,79 +41,18 @@
     width: fit-content;
   }
   .byline:hover { color: var(--ink); text-decoration: underline; }
-  /* Response areas (john m, bf5aab2c, 2026-10): quiet body-type chrome
-     under the four newest provocations - Fraunces stays the prov voice,
-     the machinery speaks Newsreader like the rest of the site. */
-  .respond {
-    max-width: 46rem;
+  /* Comment link (john m, bf5aab2c, 2026-12): one word under each front-row
+     prov, pointed at the Echoes mirror where responses live. */
+  .comment {
+    display: inline-block;
     margin: 0 0 2rem;
-    padding-top: 0.4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  /* Nate (bfda85c7, 2026-10-31): one comment bubble, count to its right -
-     quiet chrome like the rest of the machinery. The thread stays shut
-     until the bubble is clicked. */
-  .ctoggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: none;
-    border: none;
-    padding: 0.15rem 0;
     font-family: var(--font-body);
     font-size: 0.95rem;
     color: var(--ink-faint);
-    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
   }
-  .ctoggle:hover { color: var(--ink); }
-  .ctoggle[aria-expanded='true'] { color: var(--accent-deep); }
-  .ctoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .bubble {
-    width: 1.15rem;
-    height: 1.15rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-  }
-  .cn { font-size: 0.85rem; font-weight: 700; }
-  .cthread { width: 100%; }
-  .cthread[hidden] { display: none; }
-  .rform {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 0.7rem;
-  }
-  .rname,
-  .rtext {
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 0.5rem 0.75rem;
-    width: 100%;
-  }
-  .rtext { resize: vertical; min-height: 2.6rem; }
-  .rname:focus,
-  .rtext:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .rform .btn { width: fit-content; font-size: 0.85rem; padding: 0.45rem 1rem; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-  .resps { margin-top: 0.8rem; display: grid; gap: 0.5rem; }
-  .resp {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    border-left: 2px solid var(--line);
-    padding-left: 0.8rem;
-  }
-  .resp-name { font-weight: 700; color: var(--ink); }
+  .comment:hover { color: var(--ink); border-bottom-color: currentColor; }
   .archive {
     font-size: 1.5rem;
     margin: 2.6rem 0 0.4rem;

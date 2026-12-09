@@ -114,12 +114,10 @@
     padding-left: 0.8rem;
   }
   .resp-name { font-weight: 700; color: var(--ink); }
-  .archive,
-  .month {
+  .archive {
     font-size: 1.5rem;
     margin: 2.6rem 0 0.4rem;
   }
-  .month { margin: 0 0 0.2rem; }
   /* block cursor the typewriter drags along; removed when the entries
      decode */
   :global(.cursor) {

@@ -1,14 +1,17 @@
-/* john m (bf5aab2c, 2026-10-30): the wall reads on warm ivory, not web
-     white - scoped to this page so the rest of the site keeps nstreet's
-     white ground. --accent-ink was already this tone (#faf6ee). */
-  :root:not([data-theme='dark']) { --paper: #faf6ee; }/* ponytail: these rules target elements rendered by the child component
+/* nstreet (2026-12-16): the wall reads on the same paper as every other
+     page - the old warm-ivory override (#faf6ee) is gone. *//* ponytail: these rules target elements rendered by the child component
      Prov.astro, which carries no page scope id - kept in a global block
      because Astro scoped selectors never match it (found 2026-10-17: the
      front-row refactor silently killed every .provocation rule). */
   .provocation {
     max-width: 46rem;
-    /* nstreet (2026-12-16): +50% air between entries (1.2rem -> 1.8rem). */
-    margin: 1.8rem 0;
+    /* nstreet (2026-12-16): +50% air between entries (1.2rem -> 1.8rem).
+       The horizontal bleed + matching padding keeps the text on the same
+       left edge while the hover field extends past it. */
+    margin: 1.4rem -0.6rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    transition: background-color 0.18s ease;
     /* nstreet (2026-12-16): the prov text wears the hero card's face exactly -
        the site display serif at the h2 cut (Vollkorn 460, -0.012em), not the
        plain 400 it fell back to. */
@@ -21,6 +24,12 @@
   /* john m (bf5aab2c, 2026-11): no more spray face - the wall is back on the
      printed display face in all its entries; the current four keep the header's
      blood red and their bold weight, the Archive stays plain ink. */
+  /* nstreet (2026-12-16): hover fills the whole text field with a soft red
+     wash instead of underlining the link (only linked provs - the Echoes
+     mirror renders the same blockquote without a link). */
+  :global(.provocation:has(.prov-link):hover) {
+    background-color: color-mix(in srgb, var(--blood) 10%, transparent);
+  }
   /* nstreet (2026-12): no front row any more, so no red-bold special case -
      one prov replaced another by link, so the whole list reads on the ink. */
   /* pager (nstreet, 2026-12-16): Previous, the page numbers, Next - under the
@@ -83,15 +92,18 @@
   @keyframes blink {
     50% { opacity: 0; }
   }
-  /* Dissolve (nstreet, 2026-12-16): the provocations arrive the way the framed
-     art does - each one resolving out of a blur into its place, staggered down
-     the page. The title no longer dissolves after typing (asked 2026-12-16). */
+  /* Pixelate-in (nstreet, 2026-12-16): every prov resolves the way the framed
+     art does - coarse blocks first, then sharper - staggered down the page.
+     Text can't be rasterized to real blocks without losing its link and
+     selection, so the resolve is a stepped blur: the steps() timing holds each
+     of seven blur levels, which reads as the same block-by-block arrival. */
   :global(html.typing) .provocation {
-    animation: dissolve 0.7s ease-out both;
+    animation: prov-pixelate 0.9s steps(7, end) both;
     animation-delay: calc(var(--i, 0) * 70ms);
   }
-  @keyframes dissolve {
-    from { opacity: 0; filter: blur(8px); }
+  @keyframes prov-pixelate {
+    from { opacity: 0; filter: blur(10px); }
+    30% { opacity: 1; }
     to { opacity: 1; filter: blur(0); }
   }
   /* arm the typewriter only when JS ran and motion is allowed - the title

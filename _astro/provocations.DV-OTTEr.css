@@ -1,0 +1,11 @@
+.page[data-astro-cid-i454d3xj]{padding-top:clamp(1.75rem,5vw,4rem)}.back[data-astro-cid-i454d3xj]{display:inline-block;font-family:var(--font-body);font-size:0.9rem;color:var(--ink-soft);text-decoration:none;margin-bottom:1.2rem}.back[data-astro-cid-i454d3xj]:hover{color:var(--ink)}.title[data-astro-cid-i454d3xj]{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 1.2rem}.feed[data-astro-cid-i454d3xj]{display:block}.entry[data-astro-cid-i454d3xj]{margin-bottom:1.4rem}/* same prov voice as the wall; the entry adds the comment slot beneath */
+  .entry .provocation {
+    max-width: 46rem;
+    margin: 1.2rem 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #b00b14;
+  }
+  :root[data-theme='dark'] .entry .provocation { color: #ff5a4d; }

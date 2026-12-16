@@ -69,7 +69,7 @@
 
     const start = () => {
       if (reduce || timer) return;
-      timer = window.setInterval(() => show(current + 1), 6000);
+      timer = window.setInterval(() => show(current + 1), 12000); // 12s per slide (nstreet, 2026-10-30; was 6s)
     };
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
 

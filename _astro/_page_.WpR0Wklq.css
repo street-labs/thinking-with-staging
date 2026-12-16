@@ -7,8 +7,14 @@
      front-row refactor silently killed every .provocation rule). */
   .provocation {
     max-width: 46rem;
-    margin: 1.2rem 0;
+    /* nstreet (2026-12-16): +50% air between entries (1.2rem -> 1.8rem). */
+    margin: 1.8rem 0;
+    /* nstreet (2026-12-16): the prov text wears the hero card's face exactly -
+       the site display serif at the h2 cut (Vollkorn 460, -0.012em), not the
+       plain 400 it fell back to. */
     font-family: var(--font-display);
+    font-weight: 460;
+    letter-spacing: -0.012em;
     font-size: 1.3rem;
     line-height: 1.45;
   }
@@ -47,7 +53,9 @@
     font-weight: 700;
     font-size: 0.95rem;
     letter-spacing: 0.02em;
-    color: var(--ink-faint);
+    /* nstreet (2026-12-16): the date takes the signature red. --blood already
+       lifts itself on dark ground, so one value covers both modes. */
+    color: var(--blood);
     margin-bottom: 0.3rem;
   }
   .byline {

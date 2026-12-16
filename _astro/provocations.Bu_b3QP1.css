@@ -13,7 +13,7 @@
     line-height: 1.45;
   }
   /* john m (bf5aab2c, 2026-11): no more spray face - the wall is back on the
-     printed Fraunces in all its entries; the current four keep the header's
+     printed display face in all its entries; the current four keep the header's
      blood red and their bold weight, the Archive stays plain ink. */
   .provocation:has(+ .comment) { font-weight: 700; color: #b00b14; }
   /* night: #b00b14 disappears on the dark ground, so it lifts to a brighter

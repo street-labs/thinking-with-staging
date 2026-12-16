@@ -2,7 +2,11 @@
      page - the old warm-ivory override (#faf6ee) is gone. *//* ponytail: these rules target elements rendered by the child component
      Prov.astro, which carries no page scope id - kept in a global block
      because Astro scoped selectors never match it (found 2026-10-17: the
-     front-row refactor silently killed every .provocation rule). */
+     front-row refactor silently killed every .provocation rule).
+     NOTE (2026-12-16): inside an is:global block, write plain selectors - a
+     `:global(...)` wrapper here is emitted literally and the whole rule is
+     dropped as invalid CSS. Four rules (hover field, cursor, the prov
+     pixelate, title/subtitle hiding) were silently dead because of this. */
   .provocation {
     max-width: 46rem;
     /* nstreet (2026-12-16): +50% air between entries (1.2rem -> 1.8rem).
@@ -27,7 +31,7 @@
   /* nstreet (2026-12-16): hover fills the whole text field with a soft red
      wash instead of underlining the link (only linked provs - the Echoes
      mirror renders the same blockquote without a link). */
-  :global(.provocation:has(.prov-link):hover) {
+  .provocation:has(.prov-link):hover {
     background-color: color-mix(in srgb, var(--blood) 10%, transparent);
   }
   /* nstreet (2026-12): no front row any more, so no red-bold special case -
@@ -80,7 +84,7 @@
      (nstreet, 2026-12) - the wall itself stays a clean list. */
   /* block cursor the typewriter drags along; removed when the entries
      decode */
-  :global(.cursor) {
+  .cursor {
     display: inline-block;
     width: 0.55em;
     height: 1.05em;
@@ -97,7 +101,7 @@
      Text can't be rasterized to real blocks without losing its link and
      selection, so the resolve is a stepped blur: the steps() timing holds each
      of seven blur levels, which reads as the same block-by-block arrival. */
-  :global(html.typing) .provocation {
+  html.typing .provocation {
     animation: prov-pixelate 0.9s steps(7, end) both;
     animation-delay: calc(var(--i, 0) * 70ms);
   }
@@ -109,5 +113,5 @@
   /* arm the typewriter only when JS ran and motion is allowed - the title
      hides until its cue; the feed is always on screen (john m, 2026-10-16:
      machine animation on the title and picture only) */
-  :global(html.typing) .title { visibility: hidden; }
-  :global(html.typing) .subtitle { visibility: hidden; }.page[data-astro-cid-ebbmai5d]{padding-top:clamp(1.75rem,5vw,4rem)}.back[data-astro-cid-ebbmai5d]{display:inline-block;font-family:var(--font-body);font-size:0.9rem;color:var(--ink-soft);text-decoration:none;margin-bottom:1.2rem}.back[data-astro-cid-ebbmai5d]:hover{color:var(--ink)}.title[data-astro-cid-ebbmai5d]{font-family:"Walter Turncoat","Caveat",cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);line-height:0.95;letter-spacing:0.01em;margin:0 0 0.4rem}html:not(.typing) .title[data-astro-cid-ebbmai5d]{text-shadow:0 0 1px currentColor,0 0 6px color-mix(in srgb,currentColor 18%,transparent)}.subtitle[data-astro-cid-ebbmai5d]{font-family:var(--font-body);font-size:1.1rem;line-height:1.55;color:var(--ink-soft);margin:0 0 1.2rem}Night keeps the CRT phosphor green below. */ :root:not([data-theme="dark"]) .title{color:var(--blood)}:root[data-theme=dark] .title[data-astro-cid-ebbmai5d]{color:#56ff8a}.figure[data-astro-cid-ebbmai5d]{margin:0 0 1.2rem;position:relative;width:100%;max-width:28rem;aspect-ratio:1000 / 842}.art[data-astro-cid-ebbmai5d],.pix[data-astro-cid-ebbmai5d]{display:block;position:absolute;left:15.57%;top:18.26%;width:calc(100% - 15.57% - 15.44%);height:calc(100% - 18.26% - 17.99%);object-fit:cover}.frame[data-astro-cid-ebbmai5d]{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}.art[data-astro-cid-ebbmai5d],.pix[data-astro-cid-ebbmai5d]{z-index:1}html.typing .art[data-astro-cid-ebbmai5d]{visibility:hidden}.pix[data-astro-cid-ebbmai5d]{display:none;image-rendering:pixelated;object-fit:fill}html.typing .pix[data-astro-cid-ebbmai5d]:not([hidden]){display:block}.cols[data-astro-cid-ebbmai5d]{display:flex;flex-direction:column}.panel[data-astro-cid-ebbmai5d]{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}@media (min-width: 960px){.cols[data-astro-cid-ebbmai5d]{display:grid;grid-template-columns:minmax(0,1fr) 28rem;grid-template-rows:auto 1fr;column-gap:3rem;row-gap:0}.head[data-astro-cid-ebbmai5d]{grid-area:1 / 1}.panel[data-astro-cid-ebbmai5d]{grid-area:2 / 2 / 3 / 3;align-self:start;margin-top:1.8rem;position:sticky;top:5.5rem}.feed[data-astro-cid-ebbmai5d]{grid-area:2 / 1}.panel[data-astro-cid-ebbmai5d] .figure[data-astro-cid-ebbmai5d]{margin:0}}.feed[data-astro-cid-ebbmai5d]{display:block}
+  html.typing .title { visibility: hidden; }
+  html.typing .subtitle { visibility: hidden; }.page[data-astro-cid-ebbmai5d]{padding-top:clamp(1.75rem,5vw,4rem)}.back[data-astro-cid-ebbmai5d]{display:inline-block;font-family:var(--font-body);font-size:0.9rem;color:var(--ink-soft);text-decoration:none;margin-bottom:1.2rem}.back[data-astro-cid-ebbmai5d]:hover{color:var(--ink)}.title[data-astro-cid-ebbmai5d]{font-family:"Walter Turncoat","Caveat",cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);line-height:0.95;letter-spacing:0.01em;margin:0 0 0.4rem}html:not(.typing) .title[data-astro-cid-ebbmai5d]{text-shadow:0 0 1px currentColor,0 0 6px color-mix(in srgb,currentColor 18%,transparent)}.subtitle[data-astro-cid-ebbmai5d]{font-family:var(--font-body);font-size:1.1rem;line-height:1.55;color:var(--ink-soft);margin:0 0 1.2rem}Night keeps the CRT phosphor green below. */ :root:not([data-theme="dark"]) .title{color:var(--blood)}:root[data-theme=dark] .title[data-astro-cid-ebbmai5d]{color:#56ff8a}.figure[data-astro-cid-ebbmai5d]{margin:0 0 1.2rem;position:relative;width:100%;max-width:28rem;aspect-ratio:1000 / 842}.art[data-astro-cid-ebbmai5d],.pix[data-astro-cid-ebbmai5d]{display:block;position:absolute;left:15.57%;top:18.26%;width:calc(100% - 15.57% - 15.44%);height:calc(100% - 18.26% - 17.99%);object-fit:cover}.frame[data-astro-cid-ebbmai5d]{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}.art[data-astro-cid-ebbmai5d],.pix[data-astro-cid-ebbmai5d]{z-index:1}html.typing .art[data-astro-cid-ebbmai5d]{visibility:hidden}.pix[data-astro-cid-ebbmai5d]{display:none;image-rendering:pixelated;object-fit:fill}html.typing .pix[data-astro-cid-ebbmai5d]:not([hidden]){display:block}.cols[data-astro-cid-ebbmai5d]{display:flex;flex-direction:column}.panel[data-astro-cid-ebbmai5d]{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}@media (min-width: 960px){.cols[data-astro-cid-ebbmai5d]{display:grid;grid-template-columns:minmax(0,1fr) 28rem;grid-template-rows:auto 1fr;column-gap:3rem;row-gap:0}.head[data-astro-cid-ebbmai5d]{grid-area:1 / 1}.panel[data-astro-cid-ebbmai5d]{grid-area:2 / 2 / 3 / 3;align-self:start;margin-top:1.8rem;position:sticky;top:5.5rem}.feed[data-astro-cid-ebbmai5d]{grid-area:2 / 1}.panel[data-astro-cid-ebbmai5d] .figure[data-astro-cid-ebbmai5d]{margin:0}}.feed[data-astro-cid-ebbmai5d]{display:block}

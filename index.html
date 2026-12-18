@@ -10,7 +10,7 @@
           document.documentElement.dataset.themeColor = meta[theme] || meta.light;
         } catch (e) {}
       })();
-    </script><title>Thinking With… A place for figuring things out.</title><meta name="description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><link rel="canonical" href="https://street-labs.github.io/thinking-with-staging"><meta property="og:type" content="website"><meta property="og:title" content="Thinking With… A place for figuring things out."><meta property="og:description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><meta property="og:image" content="https://street-labs.github.io/thinking-with-staging/covers/site-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" id="theme-color" content="#ffffff"><link rel="icon" href="/thinking-with-staging/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Thinking With…" href="https://anchor.fm/s/4d44a168/podcast/rss"><script data-goatcounter="https://thinkingwith.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><link rel="stylesheet" href="/thinking-with-staging/_astro/about.Cf1eTo23.css">
+    </script><title>Thinking With… A place for figuring things out.</title><meta name="description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><link rel="canonical" href="https://street-labs.github.io/thinking-with-staging"><meta property="og:type" content="website"><meta property="og:title" content="Thinking With… A place for figuring things out."><meta property="og:description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><meta property="og:image" content="https://street-labs.github.io/thinking-with-staging/covers/site-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" id="theme-color" content="#ffffff"><link rel="icon" href="/thinking-with-staging/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Thinking With…" href="https://anchor.fm/s/4d44a168/podcast/rss"><script data-goatcounter="https://thinkingwith.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><link rel="stylesheet" href="/thinking-with-staging/_astro/about.551hMaJf.css">
 <link rel="stylesheet" href="/thinking-with-staging/_astro/index.B-beJ_zK.css">
 <link rel="stylesheet" href="/thinking-with-staging/_astro/index.B9A9OztZ.css">
 <link rel="stylesheet" href="/thinking-with-staging/_astro/index.BnKO-YL5.css">
@@ -132,7 +132,8 @@
             : `${m}:${String(sec).padStart(2, '0')}`;
         };
 
-        for (const audio of document.querySelectorAll('audio')) {
+        // Episode pages only: season cards keep their native player (nstreet, 2026-12).
+        for (const audio of document.querySelectorAll('.ep-player audio')) {
           if (audio.dataset.enhanced) continue;
           audio.dataset.enhanced = '1';
 
@@ -152,7 +153,7 @@
           const btns = document.createElement('div');
           btns.className = 'p-btns';
           for (const [delta, label, name] of [
-            [-10, '−10s', 'Back 10 seconds'],
+            [-15, '−15s', 'Back 15 seconds'],
             [15, '+15s', 'Forward 15 seconds'],
           ]) {
             const b = document.createElement('button');

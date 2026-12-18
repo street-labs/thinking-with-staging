@@ -412,7 +412,6 @@ hr {
       /* Podcast player extras (nstreet, 2026-12): skip buttons and a
          hover-preview seek bar. The native audio controls stay untouched. */
       .p-shell { width: 100%; display: grid; gap: 0.45rem; }
-      .ep .p-shell { margin-top: 0.2rem; }
       .ep-player .p-shell { margin-top: 1.3rem; }
       .ep-player.with-art .p-shell { margin-top: 0; }
       .p-shell .ep-audio { margin-top: 0; width: 100%; }

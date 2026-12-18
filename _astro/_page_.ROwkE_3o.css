@@ -46,7 +46,7 @@
   font-weight: 400;
   src: url(/thinking-with-staging/_astro/rubik-spray-paint-latin-400-normal.BpZPJqcE.woff2) format('woff2'), url(/thinking-with-staging/_astro/rubik-spray-paint-latin-400-normal.eITxlf0p.woff) format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}/* nstreet (2026-12-16): the wall reads on the same paper as every other
+}.prov-link[data-astro-cid-emrlvcie]{color:inherit;text-decoration:none}.prov-link[data-astro-cid-emrlvcie]:hover{text-decoration:none}/* nstreet (2026-12-16): the wall reads on the same paper as every other
      page - the old warm-ivory override (#faf6ee) is gone. *//* ponytail: these rules target elements rendered by the child component
      Prov.astro, which carries no page scope id - kept in a global block
      because Astro scoped selectors never match it (found 2026-10-17: the

@@ -409,28 +409,14 @@ hr {
       }
       .skip:focus { left: 1rem; }
 
-      /* Podcast player extras (nstreet, 2026-12): skip buttons and a
-         hover-preview seek bar. The native audio controls stay untouched. */
+      /* Podcast player extras (nstreet, 2026-12): skip buttons plus a
+         timestamp tooltip over the native player's own seek bar. */
       .p-shell { width: 100%; display: grid; gap: 0.45rem; }
       .ep-player .p-shell { margin-top: 1.3rem; }
       .ep-player.with-art .p-shell { margin-top: 0; }
       .p-shell .ep-audio { margin-top: 0; width: 100%; }
-      .p-scrub {
-        position: relative; padding: 0.35rem 0; cursor: pointer;
-        touch-action: none; outline-offset: 3px;
-      }
-      .p-track {
-        height: 4px; border-radius: 999px; overflow: hidden;
-        background: var(--line-soft);
-      }
-      .p-fill { height: 100%; width: 0; background: var(--accent); border-radius: inherit; }
-      .p-hover {
-        position: absolute; top: 0; bottom: 0; width: 2px;
-        background: var(--accent); opacity: 0.55;
-        transform: translateX(-1px); pointer-events: none;
-      }
-      .p-tip {
-        position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%);
+      .p-time-tip {
+        position: fixed; z-index: 200; transform: translate(-50%, -100%);
         padding: 0.15rem 0.4rem; border-radius: 4px; white-space: nowrap;
         background: var(--ink); color: var(--paper);
         font-family: var(--font-body); font-size: 0.72rem; font-variant-numeric: tabular-nums;

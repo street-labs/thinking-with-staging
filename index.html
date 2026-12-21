@@ -67,11 +67,13 @@
       });
     };
 
+    // First panel holds 12s, later switches 6s (bf5aab2c, 2026-12)
+    const tick = () => { timer = null; show(current + 1); start(); };
     const start = () => {
       if (reduce || timer) return;
-      timer = window.setInterval(() => show(current + 1), 12000); // 12s per slide (nstreet, 2026-10-30; was 6s)
+      timer = window.setTimeout(tick, current === 0 ? 12000 : 6000);
     };
-    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } };
 
     dots.forEach((d, i) =>
       d.addEventListener('click', () => { stop(); show(i); start(); })

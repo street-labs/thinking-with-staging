@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://street-labs.github.io/thinking-with-staging/sitemap-index.xml
